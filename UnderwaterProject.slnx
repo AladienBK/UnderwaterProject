@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="UnderwaterProject.vcxproj" />
+  <Project Path="UnderwaterProject.vcxproj" Id="9fe0cfef-d74e-43fc-93d2-24ab608cc909" />
 </Solution>

@@ -7,10 +7,10 @@
 #pragma comment(lib, "glu32.lib")
 
 // تضمين ملفات المشروع الخاصة بالقائد وأعضاء الفريق
-#include "TextureManager.h" // إدارة وتحميل الخامات (Textures)
-#include "Camera.h"         // التحكم بالكاميرا ونظام التصادم ثلاثي الأبعاد (AABB)
-#include "Environment.h"    // البيئة العامة (قاع البحر، الصخور، الجرف، الشمس، السماء)
-#include "ControlRoom.h"    // منطقة عمر: غرفة التحكم المركزية
+#include "Core/TextureManager.h" // إدارة وتحميل الخامات (Textures)
+#include "Core/Camera.h"         // التحكم بالكاميرا ونظام التصادم ثلاثي الأبعاد (AABB)
+#include "Environment/Environment.h"    // البيئة العامة (قاع البحر، الصخور، الجرف، الشمس، السماء)
+#include "ControlRoom/ControlRoom.h"    // منطقة عمر: غرفة التحكم المركزية
 #include "BioDome.h"        // منطقة أحمد: معمل الأحياء المائية الزجاجي
 #include "Shipwreck.h"      // منطقة جواد: حطام السفينة الغارقة (في العمق)
 #include "LaunchPlatform.h" // منطقة بشير: منصة الإطلاق والصاروخ
@@ -45,7 +45,7 @@ GLvoid ReSizeGLScene(GLsizei width, GLsizei height) {
     // تحديد منظور ثلاثي الأبعاد: زاوية رؤية 45، نسبة أبعاد الشاشة، أقرب نقطة 0.1، أبعد نقطة 1500
     gluPerspective(45.0f, (GLfloat)width / (GLfloat)height, 0.1f, 1500.0f);
 
-    glMatrixMode(GL_MODELVIEW);            // العودة إلى مصفوفة النماذج والمشهد (تم تصحيح هذا السطر)
+    glMatrixMode(GL_MODELVIEW);            // العودة إلى مصفوفة النماذج والمشهد
     glLoadIdentity();                      // تصفير مصفوفة المشهد
 }
 
@@ -72,7 +72,12 @@ int InitGL(GLvoid) {
     // تحميل جميع صور الخامات (.bmp) وتهيئة البيئة والمناطق الأربعة
     texManager.loadAll();                  // تحميل خامات البيئة من مجلد assets/
     env.init(&texManager, camera);         // تهيئة الأرضية والضباب وتسجيل تصادم الصخور
-    controlRoom.init();                    // تهيئة منطقة عمر
+
+    // منطقة عمر: غرفة التحكم (تهيئة + تسجيل التصادم بشكل صريح وموحد)
+    controlRoom.init(&texManager);
+    controlRoom.registerColliders(camera);
+
+    // باقي المناطق (ستلتزم بنفس النمط عند تسليم الشباب)
     bioDome.init();                        // تهيئة منطقة أحمد
     shipwreck.init();                      // تهيئة منطقة جواد
     launchPlatform.init();                 // تهيئة منطقة بشير

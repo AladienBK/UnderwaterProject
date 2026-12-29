@@ -15,18 +15,31 @@ struct ColliderBox {
 class Camera {
 private:
     float x, y, z;
-    float yaw;      // زاوية الدوران يمين ويسار
-    float pitch;    // زاوية النظر للأعلى والأسفل
-    float speed;    // سرعة المشي
+    float yaw;         // زاوية الدوران يمين ويسار
+    float pitch;       // زاوية النظر للأعلى والأسفل
+    float speed;       // سرعة المشي العادية
+    float sprintSpeed; // سرعة المشي عند الضغط على Shift
+    float eyeHeight;   // الارتفاع الحالي فوق سطح الأرض (يُعدَّل عبر E و Q)
 
     int lastMouseX, lastMouseY;
     bool firstMouse;
+
+    // متغيرات وضع كاميرات المراقبة (الأزرار 1-9) وحفظ آخر موقع مشي (للعودة بالزر 0)
+    bool inPresetView;
+    float savedX, savedY, savedZ;
+    float savedYaw, savedPitch;
 
     // قائمة بجميع صناديق التصادم في العالم
     std::vector<ColliderBox> colliders;
 
     // فحص التصادم عند انتقال الكاميرا إلى نقطة جديدة
     bool canMoveTo(float newX, float newY, float newZ);
+
+    // حفظ موقع المشي الحالي والانتقال إلى وضعية عرض جاهزة موجهة نحو هدف معين
+    void enterPresetView(float camX, float camY, float camZ, float targetX, float targetY, float targetZ);
+
+    // معالجة أزرار الأرقام (0-9) للانتقال بين زوايا المشاهدة والعودة للمشي
+    void handleViewPresets(bool keys[256]);
 
 public:
     Camera();

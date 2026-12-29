@@ -140,19 +140,49 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="BioDome.h" />
-    <ClInclude Include="Camera.h" />
-    <ClInclude Include="ControlRoom.h" />
-    <ClInclude Include="Environment.h" />
+    <ClInclude Include="ControlRoom\ControlRoom.h" />
+    <ClInclude Include="ControlRoom\ControlRoomCommon.h" />
+    <ClInclude Include="ControlRoom\ControlRoomDoors.h" />
+    <ClInclude Include="ControlRoom\ControlRoomEffects.h" />
+    <ClInclude Include="ControlRoom\ControlRoomExterior.h" />
+    <ClInclude Include="ControlRoom\ControlRoomInterior.h" />
+    <ClInclude Include="ControlRoom\ControlRoomStructure.h" />
+    <ClInclude Include="ControlRoom\ControlRoomTextures.h" />
+    <ClInclude Include="Core\Camera.h" />
+    <ClInclude Include="Core\texture.h" />
+    <ClInclude Include="Core\TextureManager.h" />
+    <ClInclude Include="Environment\AbyssCanyon.h" />
+    <ClInclude Include="Environment\Environment.h" />
+    <ClInclude Include="Environment\FogAndLighting.h" />
+    <ClInclude Include="Environment\Moon.h" />
+    <ClInclude Include="Environment\OuterFloor.h" />
+    <ClInclude Include="Environment\Rocks.h" />
+    <ClInclude Include="Environment\Terrain.h" />
+    <ClInclude Include="Environment\WaterSurface.h" />
+    <ClInclude Include="Environment\ZoneBorders.h" />
     <ClInclude Include="LaunchPlatform.h" />
     <ClInclude Include="Shipwreck.h" />
-    <ClInclude Include="texture.h" />
-    <ClInclude Include="TextureManager.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="BioDome.cpp" />
-    <ClCompile Include="Camera.cpp" />
-    <ClCompile Include="ControlRoom.cpp" />
-    <ClCompile Include="Environment.cpp" />
+    <ClCompile Include="ControlRoom\ControlRoom.cpp" />
+    <ClCompile Include="ControlRoom\ControlRoomCommon.cpp" />
+    <ClCompile Include="ControlRoom\ControlRoomDoors.cpp" />
+    <ClCompile Include="ControlRoom\ControlRoomEffects.cpp" />
+    <ClCompile Include="ControlRoom\ControlRoomExterior.cpp" />
+    <ClCompile Include="ControlRoom\ControlRoomInterior.cpp" />
+    <ClCompile Include="ControlRoom\ControlRoomStructure.cpp" />
+    <ClCompile Include="ControlRoom\ControlRoomTextures.cpp" />
+    <ClCompile Include="Core\Camera.cpp" />
+    <ClCompile Include="Environment\AbyssCanyon.cpp" />
+    <ClCompile Include="Environment\Environment.cpp" />
+    <ClCompile Include="Environment\FogAndLighting.cpp" />
+    <ClCompile Include="Environment\Moon.cpp" />
+    <ClCompile Include="Environment\OuterFloor.cpp" />
+    <ClCompile Include="Environment\Rocks.cpp" />
+    <ClCompile Include="Environment\Terrain.cpp" />
+    <ClCompile Include="Environment\WaterSurface.cpp" />
+    <ClCompile Include="Environment\ZoneBorders.cpp" />
     <ClCompile Include="LaunchPlatform.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Shipwreck.cpp" />
