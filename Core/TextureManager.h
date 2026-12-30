@@ -21,6 +21,10 @@ public:
     int loadBMP(const char* filename) {
         FILE* file = NULL;
         fopen_s(&file, filename, "rb");
+        if (!file) {
+            MessageBoxA(NULL, filename, "Missing Texture", MB_OK);
+            return -1;
+        }
         if (!file) return -1;
 
         unsigned char header[54];
@@ -67,9 +71,9 @@ public:
 
     // دالة تحميل جميع الخامات داخل InitGL()
     void loadAll() {
-        sandTex = loadBMP("assets/sand.bmp");
-        rockTex = loadBMP("assets/rock.bmp");
-        skyTex = loadBMP("assets/water_sky.bmp");
+        sandTex = loadBMP("assets/Environment/sand.bmp");
+        rockTex = loadBMP("assets/Environment/rock.bmp");
+        skyTex = loadBMP("assets/Environment/water_sky.bmp");
 
         if (sandTex != -1) {
             glBindTexture(GL_TEXTURE_2D, sandTex);

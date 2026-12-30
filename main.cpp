@@ -13,7 +13,7 @@
 #include "ControlRoom/ControlRoom.h"    // منطقة عمر: غرفة التحكم المركزية
 #include "BioDome.h"        // منطقة أحمد: معمل الأحياء المائية الزجاجي
 #include "Shipwreck.h"      // منطقة جواد: حطام السفينة الغارقة (في العمق)
-#include "LaunchPlatform.h" // منطقة بشير: منصة الإطلاق والصاروخ
+#include "LaunchPlatform/LaunchPlatform.h" // منطقة بشير: منصة الإطلاق والصاروخ
 
 // ==================== متغيرات نافذة Win32 والإدخال ====================
 HDC hDC = NULL;         // مقبض سياق الرسم للنافذة (Device Context)
@@ -42,8 +42,8 @@ GLvoid ReSizeGLScene(GLsizei width, GLsizei height) {
 
     glMatrixMode(GL_PROJECTION);           // الانتقال إلى مصفوفة الإسقاط (العدسة)
     glLoadIdentity();                      // تصفير مصفوفة الإسقاط
-    // تحديد منظور ثلاثي الأبعاد: زاوية رؤية 45، نسبة أبعاد الشاشة، أقرب نقطة 0.1، أبعد نقطة 1500
-    gluPerspective(45.0f, (GLfloat)width / (GLfloat)height, 0.1f, 1500.0f);
+    // تحديد منظور ثلاثي الأبعاد: زاوية رؤية 45، نسبة أبعاد الشاشة، أقرب نقطة 1.0، أبعد نقطة 1500
+    gluPerspective(45.0f, (GLfloat)width / (GLfloat)height, 1.0f, 1500.0f);
 
     glMatrixMode(GL_MODELVIEW);            // العودة إلى مصفوفة النماذج والمشهد
     glLoadIdentity();                      // تصفير مصفوفة المشهد
@@ -81,7 +81,7 @@ int InitGL(GLvoid) {
     bioDome.init();                        // تهيئة منطقة أحمد
     shipwreck.init();                      // تهيئة منطقة جواد
     launchPlatform.init();                 // تهيئة منطقة بشير
-
+    launchPlatform.registerColliders(camera);
     return TRUE;
 }
 
@@ -93,7 +93,8 @@ int DrawGLScene(GLvoid) {
 
     // 1. حساب ارتفاع الأرض تحت الكاميرا وتحديث حركة اللاعب
     float groundH = env.getGroundHeight(camera.getX(), camera.getZ());
-    camera.handleKeyboard(keys, groundH);  // معالجة المشي (WASD/الأسهم/E/Q) مع التصادم
+    groundH = launchPlatform.getSurfaceHeight(camera.getX(), camera.getZ(), groundH);
+    camera.handleKeyboard(keys, groundH); // معالجة المشي (WASD/الأسهم/E/Q) مع التصادم
     camera.handleMouse(mouseX, mouseY, isClicked); // دوران الكاميرا عند الضغط المستمر بالماوس
     camera.apply();                        // تطبيق الكاميرا عبر gluLookAt
 
@@ -181,7 +182,7 @@ BOOL CreateGLWindow(const char* title, int width, int height, int bits) {
     static PIXELFORMATDESCRIPTOR pfd = { sizeof(PIXELFORMATDESCRIPTOR), 1,
         PFD_DRAW_TO_WINDOW | PFD_SUPPORT_OPENGL | PFD_DOUBLEBUFFER,
         PFD_TYPE_RGBA, (BYTE)bits, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        16, 0, 0, PFD_MAIN_PLANE, 0, 0, 0, 0 };
+        24, 0, 0, PFD_MAIN_PLANE, 0, 0, 0, 0 };
 
     hDC = GetDC(hWnd);
     PixelFormat = ChoosePixelFormat(hDC, &pfd);

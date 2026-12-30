@@ -160,7 +160,10 @@
     <ClInclude Include="Environment\Terrain.h" />
     <ClInclude Include="Environment\WaterSurface.h" />
     <ClInclude Include="Environment\ZoneBorders.h" />
-    <ClInclude Include="LaunchPlatform.h" />
+    <ClInclude Include="LaunchPlatform\LaunchPlatform.h" />
+    <ClInclude Include="LaunchPlatform\LaunchPlatformCommon.h" />
+    <ClInclude Include="LaunchPlatform\LaunchPlatformRocket.h" />
+    <ClInclude Include="LaunchPlatform\LaunchPlatformStructure.h" />
     <ClInclude Include="Shipwreck.h" />
   </ItemGroup>
   <ItemGroup>
@@ -183,7 +186,10 @@
     <ClCompile Include="Environment\Terrain.cpp" />
     <ClCompile Include="Environment\WaterSurface.cpp" />
     <ClCompile Include="Environment\ZoneBorders.cpp" />
-    <ClCompile Include="LaunchPlatform.cpp" />
+    <ClCompile Include="LaunchPlatform\LaunchPlatform.cpp" />
+    <ClCompile Include="LaunchPlatform\LaunchPlatformCommon.cpp" />
+    <ClCompile Include="LaunchPlatform\LaunchPlatformRocket.cpp" />
+    <ClCompile Include="LaunchPlatform\LaunchPlatformStructure.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Shipwreck.cpp" />
   </ItemGroup>

@@ -107,21 +107,20 @@ void Camera::handleViewPresets(bool keys[256]) {
 
 // فحص التصادم مع حدود العالم + الجرف السحيق + جميع الصناديق المفعّلة
 bool Camera::canMoveTo(float newX, float newY, float newZ) {
-    // 1. حدود العالم الخارجية (600x600) مع التوقف قبل حافة الجرف السحيق على اليمين (X = 220)
-    if (newX < -280.0f) return false;
-    if (newX > 215.0f) return false; // التوقف عند حافة الجرف السحيق
-    if (newZ < -280.0f || newZ > 280.0f) return false;
+    float r = 1.5f;         // نصف قطر جسم اللاعب (للمنع من الاقتراب الزائد واختراق الجدران)
+    float clearance = 7.0f; // المسافة الإضافية المطلوبة فوق أي كائن لتجاوزة (الكمبيوترات/الطاولات)
 
-    // 2. فحص التصادم ثلاثي الأبعاد مع المجسمات
-    float margin = 1.5f;
     for (size_t i = 0; i < colliders.size(); i++) {
         const ColliderBox& b = colliders[i];
         if (!b.isActive) continue;
 
-        if (newX > b.minX - margin && newX < b.maxX + margin &&
-            newY > b.minY - margin && newY < b.maxY + margin &&
-            newZ > b.minZ - margin && newZ < b.maxZ + margin) {
-            return false;
+        bool hitX = (newX + r > b.minX) && (newX - r < b.maxX);
+        bool hitZ = (newZ + r > b.minZ) && (newZ - r < b.maxZ);
+        // نزيد b.maxY بـ clearance حتى لا تمر الكاميرا فوق الكائنات وتبدو كأنها تخترقها
+        bool hitY = (newY > b.minY - 0.5f) && (newY < b.maxY + clearance);
+
+        if (hitX && hitY && hitZ) {
+            return false; // يوجد تصادم، امنع الحركة
         }
     }
     return true;

@@ -31,15 +31,18 @@
     <Filter Include="Source Files\ControlRoom">
       <UniqueIdentifier>{6a0c4a5d-8df0-4b91-b5b8-f2718105636d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\LaunchPlatform">
+      <UniqueIdentifier>{52ec6958-a01a-4198-b100-073bb599a056}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\LaunchPlatform">
+      <UniqueIdentifier>{d30af9ec-b104-403c-a8fa-117d54a64327}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BioDome.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Shipwreck.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="LaunchPlatform.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Environment\AbyssCanyon.h">
@@ -102,6 +105,18 @@
     <ClInclude Include="ControlRoom\ControlRoom.h">
       <Filter>Header Files\ControlRoom</Filter>
     </ClInclude>
+    <ClInclude Include="LaunchPlatform\LaunchPlatform.h">
+      <Filter>Header Files\LaunchPlatform</Filter>
+    </ClInclude>
+    <ClInclude Include="LaunchPlatform\LaunchPlatformCommon.h">
+      <Filter>Header Files\LaunchPlatform</Filter>
+    </ClInclude>
+    <ClInclude Include="LaunchPlatform\LaunchPlatformRocket.h">
+      <Filter>Header Files\LaunchPlatform</Filter>
+    </ClInclude>
+    <ClInclude Include="LaunchPlatform\LaunchPlatformStructure.h">
+      <Filter>Header Files\LaunchPlatform</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -111,9 +126,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Shipwreck.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="LaunchPlatform.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Environment\AbyssCanyon.cpp">
@@ -169,6 +181,18 @@
     </ClCompile>
     <ClCompile Include="ControlRoom\ControlRoom.cpp">
       <Filter>Source Files\ControlRoom</Filter>
+    </ClCompile>
+    <ClCompile Include="LaunchPlatform\LaunchPlatform.cpp">
+      <Filter>Source Files\LaunchPlatform</Filter>
+    </ClCompile>
+    <ClCompile Include="LaunchPlatform\LaunchPlatformCommon.cpp">
+      <Filter>Source Files\LaunchPlatform</Filter>
+    </ClCompile>
+    <ClCompile Include="LaunchPlatform\LaunchPlatformRocket.cpp">
+      <Filter>Source Files\LaunchPlatform</Filter>
+    </ClCompile>
+    <ClCompile Include="LaunchPlatform\LaunchPlatformStructure.cpp">
+      <Filter>Source Files\LaunchPlatform</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

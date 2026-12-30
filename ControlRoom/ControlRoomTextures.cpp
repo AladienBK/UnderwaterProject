@@ -40,7 +40,7 @@ namespace CRTextures {
         if (id > 0 && glIsTexture(GLuint(id)))
             return;
         id = -1;
-        std::string path = std::string("assets/") + name;
+        std::string path = std::string("assets/ControlRoom/") + name;
         if (!validBitmap(path.c_str())) {
             std::string source = __FILE__;
             size_t slash = source.find_last_of("/\\");
