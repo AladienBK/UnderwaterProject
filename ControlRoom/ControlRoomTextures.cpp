@@ -4,7 +4,6 @@
 #include <gl/glu.h>
 #include <cstdio>
 #include <string>
-#include <vector>
 
 namespace CRTextures {
     bool validBitmap(const char* path) {
@@ -35,9 +34,8 @@ namespace CRTextures {
     }
 
     void loadBitmap(TextureManager* texMgr, int& id, const char* name) {
-        if (!texMgr)
-            return;
-        if (id > 0 && glIsTexture(GLuint(id)))
+        // نخرج عند غياب المدير، أو إذا كانت الخامة محمّلة وصالحة أصلاً.
+        if (!texMgr || (id > 0 && glIsTexture(GLuint(id))))
             return;
         id = -1;
         std::string path = std::string("assets/ControlRoom/") + name;
@@ -68,11 +66,13 @@ namespace CRTextures {
             id = -1;
             return;
         }
-        std::vector<GLubyte> pixels(size_t(w) * h * 3);
-        glGetTexImage(GL_TEXTURE_2D, 0, GL_RGB, GL_UNSIGNED_BYTE, pixels.data());
+        // ثلاث قنوات RGB لكل بكسل. التصفير يحافظ على سلوك المصفوفة السابقة.
+        GLubyte* pixels = new GLubyte[size_t(w) * h * 3]();
+        glGetTexImage(GL_TEXTURE_2D, 0, GL_RGB, GL_UNSIGNED_BYTE, pixels);
         if (gluBuild2DMipmaps(GL_TEXTURE_2D, GL_RGB, w, h, GL_RGB,
-            GL_UNSIGNED_BYTE, pixels.data()) == 0)
+            GL_UNSIGNED_BYTE, pixels) == 0)
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+        delete[] pixels;
     }
 
     void useTexture(int id) {

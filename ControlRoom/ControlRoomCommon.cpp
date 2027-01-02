@@ -16,6 +16,11 @@ namespace CR {
         return double(counter.QuadPart) / frequency;
     }
 
+    // باقي القسمة يعيد الزمن إلى بداية الدورة بعد انتهائها، دون تغيير سرعة الجهاز.
+    float animationCycle(double elapsedSeconds, float period) {
+        return float(std::fmod(elapsedSeconds, double(period)));
+    }
+
     // مخطط الغرفة الثمانية
     const PointXZ roomPlan[8] = {
         { -26, 24 },{ 26, 24 },{ 32, 18 },{ 32, -18 },
@@ -71,10 +76,14 @@ namespace CR {
             float u1 = (a.x * dx + a.z * dz) / (length * tileSize);
             float u2 = u1 + length / tileSize;
             float v1 = bottom / tileSize, v2 = top / tileSize;
-            glTexCoord2f(u1, v1); glVertex3f(a.x, bottom, a.z);
-            glTexCoord2f(u2, v1); glVertex3f(b.x, bottom, b.z);
-            glTexCoord2f(u2, v2); glVertex3f(b.x, top, b.z);
-            glTexCoord2f(u1, v2); glVertex3f(a.x, top, a.z);
+            glTexCoord2f(u1, v1);
+            glVertex3f(a.x, bottom, a.z);
+            glTexCoord2f(u2, v1);
+            glVertex3f(b.x, bottom, b.z);
+            glTexCoord2f(u2, v2);
+            glVertex3f(b.x, top, b.z);
+            glTexCoord2f(u1, v2);
+            glVertex3f(a.x, top, a.z);
         }
         glEnd();
     }
@@ -110,6 +119,15 @@ namespace CR {
         glTranslatef(0, 0, length);
         gluDisk(q, 0, radius, 20, 1);
         glPopMatrix();
+    }
+
+    // نغيّر الارتفاع فقط، ونترك لون الشقوق وخامتها للدالة المستدعية.
+    void horizontalSlots(float left, float right, float bottom, float spacing,
+        float height, float back, float front, int count) {
+        for (int i = 0; i < count; ++i) {
+            float y = bottom + i * spacing;
+            drawBox(left, right, y, y + height, back, front);
+        }
     }
 
     // رسم وصلة كروية بين الأنابيب

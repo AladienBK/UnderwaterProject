@@ -27,10 +27,8 @@ namespace CRDoors {
             drawLeafFrame(2.32f, 0.45f, 8.65f, 0.24f, 0.29f);
             steel();
             drawLeafFrame(1.65f, 4.1f, 6.6f, 0.29f, 0.34f);
-            for (int i = 0; i < 3; ++i) {
-                float y = 1.1f + i * 0.45f;
-                drawBox(-1.4f, 1.4f, y, y + 0.18f, 0.29f, 0.36f);
-            }
+            // ثلاثة شقوق بنفس المقاسات والارتفاعات السابقة.
+            horizontalSlots(-1.4f, 1.4f, 1.1f, 0.45f, 0.18f, 0.29f, 0.36f, 3);
             trim();
             drawBox(-2.32f, 2.32f, 7.6f, 7.95f, 0.29f, 0.35f);
             glPopMatrix();

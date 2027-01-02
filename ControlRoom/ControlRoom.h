@@ -40,6 +40,10 @@ private:
         int colliderID = -1; // معرف حاجز التصادم الخاص بالباب
     };
 
+    // أدوات تسجيل الحواجز بدوال مسماة بدلاً من الدوال المحلية.
+    int addLocalCollider(float x1, float x2, float y1, float y2, float z1, float z2);
+    void registerPortal(Door& door, float halfWidth, float top);
+
     // تحميل الخامات الأربعة الخاصة بالغرفة
     void loadTextures();
     // بدء مرحلة جديدة من مراحل حجرة الضغط
@@ -47,20 +51,8 @@ private:
     // تحديث زوايا الحركات المستمرة (رادار، مراوح، طبق)
     void updateAnimations(double elapsedSeconds);
 
-    // دوال مساعدة للرسم تستدعي الملفات المقسمة
+    // الرسم الثابت فقط. بقية الرسومات تُستدعى مباشرة من ملفاتها.
     void drawStructure() const;
-    void drawRoom() const;
-    void drawAirlock() const;
-    void drawExterior() const;
-    void drawRoofMotion() const;
-    void applyStationLight() const;
-    void drawLamps() const;
-    void drawInterior(bool alarm) const;
-    void drawInteriorMotion() const;
-    void drawDoor(const Door& door) const;
-    void drawGlass(const float view[]) const;
-    void drawValve() const;
-    void drawWater(const float view[]) const;
 
     TextureManager* texManager = nullptr;
     Camera* player = nullptr;

@@ -3,11 +3,25 @@
 #include "ControlRoomDoors.h"
 #include "ControlRoomInterior.h"
 #include <algorithm>
-#include <iterator>
 #include <cmath>
 
 namespace CREffects {
     using namespace CR;
+
+    // نخزّن عمق الأسطح والفقاعات حتى يُرسم البعيد قبل القريب.
+    struct Pane {
+        float x, y, z, width, height, angle;
+        bool round = false;
+        bool radar = false;
+        float depth = 0;
+    };
+    struct Bubble { float x, y, z, radius, depth; };
+    static bool fartherPane(const Pane& first, const Pane& second) {
+        return first.depth > second.depth;
+    }
+    static bool fartherBubble(const Bubble& first, const Bubble& second) {
+        return first.depth > second.depth;
+    }
 
     // حساب عمق النقطة بالنسبة للكاميرا لترتيب الشفافيات
     static float depthAt(const float view[], float x, float y, float z) {
@@ -41,7 +55,8 @@ namespace CREffects {
         else if (std::fmod(roomTime, 1.0f) < 0.55f) glColor3f(1, 0.10f, 0.045f);
         else glColor3f(0.24f, 0.018f, 0.013f);
 
-        for (float x : ceilingRows) {
+        for (int xIndex = 0; xIndex < 2; ++xIndex) {
+            float x = ceilingRows[xIndex];
             for (int j = 0; j < 5; ++j) {
                 float z = -19.3f + j * 8;
                 drawBox(x - 0.39f, x + 0.39f, 14.56f, 14.67f, z, z + 6.6f);
@@ -52,8 +67,10 @@ namespace CREffects {
         else if (std::fmod(roomTime, 0.5f) < 0.22f) glColor3f(1, 0.12f, 0.025f);
         else glColor3f(0.23f, 0.012f, 0.005f);
 
-        for (const Lamp& p : frontLamps)
+        for (int pIndex = 0; pIndex < 4; ++pIndex) {
+            const Lamp& p = frontLamps[pIndex];
             drawBox(p.x - 1.34f, p.x + 1.34f, p.y - 0.19f, p.y + 0.19f, p.z + 0.48f, p.z + 0.56f);
+        }
 
         if (!emergency) {
             float pulse = 0.5f + 0.5f * std::cos(pi * roomTime);
@@ -80,9 +97,11 @@ namespace CREffects {
         else {
             glBegin(GL_QUADS);
             glColor4f(0.06f, 0.51f, 0.72f, 0.38f);
-            glVertex2f(-w, -h); glVertex2f(w, -h);
+            glVertex2f(-w, -h);
+            glVertex2f(w, -h);
             glColor4f(0.32f, 0.85f, 0.95f, 0.21f);
-            glVertex2f(w, h); glVertex2f(-w, h);
+            glVertex2f(w, h);
+            glVertex2f(-w, h);
             glEnd();
         }
 
@@ -92,7 +111,8 @@ namespace CREffects {
             float x = (-0.68f + 0.22f * i) * w;
             float size = (i == 0 ? 0.15f : 0.045f) * w;
             glColor4f(0.75f, 0.97f, 1, 0.035f);
-            glVertex2f(x, -h * span); glVertex2f(x + size, -h * span);
+            glVertex2f(x, -h * span);
+            glVertex2f(x + size, -h * span);
             glColor4f(0.75f, 0.97f, 1, 0.23f);
             glVertex2f(x + size + 0.65f * w, h * span);
             glVertex2f(x + 0.65f * w, h * span);
@@ -102,12 +122,6 @@ namespace CREffects {
 
     void drawGlass(const float view[], float outerDoorZ, float innerDoorZ,
         float outerOpen, float innerOpen, float radarAngle, bool emergency) {
-        struct Pane {
-            float x, y, z, width, height, angle;
-            bool round = false;
-            bool radar = false;
-            float depth = 0;
-        };
         float a = CRDoors::leafOffset(outerOpen);
         float b = CRDoors::leafOffset(innerOpen);
         Pane panes[] = {
@@ -123,11 +137,15 @@ namespace CREffects {
             { b, 5.35f, innerDoorZ - 0.5f, 2.8f, 2, 0 },
             { 0, CRInterior::radarTop, 0, 0, 0, 0, false, true }
         };
-        for (Pane& p : panes) p.depth = depthAt(view, p.x, p.y, p.z);
-        std::sort(std::begin(panes), std::end(panes),
-            [](const Pane& p, const Pane& q) { return p.depth > q.depth; });
+        for (int pIndex = 0; pIndex < 14; ++pIndex) {
+            Pane& p = panes[pIndex];
+            p.depth = depthAt(view, p.x, p.y, p.z);
+        }
+        // نُبقي خوارزمية الفرز نفسها حتى لا يتغيّر ترتيب الطبقات المتساوية في العمق.
+        std::sort(panes, panes + 14, fartherPane);
 
-        for (const Pane& p : panes) {
+        for (int pIndex = 0; pIndex < 14; ++pIndex) {
+            const Pane& p = panes[pIndex];
             glPushMatrix();
             glTranslatef(p.x, p.y, p.z);
             if (p.radar) {
@@ -181,7 +199,6 @@ namespace CREffects {
     }
 
     static void drawBubbles(const float view[], float level, float time, float fade) {
-        struct Bubble { float x, y, z, radius, depth; };
         Bubble bubbles[72];
         int count = 0;
         for (int i = 0; i < 72; ++i) {
@@ -193,8 +210,7 @@ namespace CREffects {
             float depth = depthAt(view, x, y, z);
             if (depth > 0.4f) bubbles[count++] = { x, y, z, r, depth };
         }
-        std::sort(bubbles, bubbles + count,
-            [](const Bubble& a, const Bubble& b) { return a.depth > b.depth; });
+        std::sort(bubbles, bubbles + count, fartherBubble);
 
         GLUquadric* sphere = gluNewQuadric();
         if (!sphere) return;

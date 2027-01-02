@@ -98,8 +98,10 @@ namespace CRStructure {
             float x = std::cos(angle), y = std::sin(angle);
             glNormal3f(-x, -y, 0);
             float u = radius * angle / tileSize;
-            glTexCoord2f(u, 0); glVertex3f(radius * x, radius * y, -0.5f);
-            glTexCoord2f(u, 1 / tileSize); glVertex3f(radius * x, radius * y, 0.5f);
+            glTexCoord2f(u, 0);
+            glVertex3f(radius * x, radius * y, -0.5f);
+            glTexCoord2f(u, 1 / tileSize);
+            glVertex3f(radius * x, radius * y, 0.5f);
         }
         glEnd();
     }

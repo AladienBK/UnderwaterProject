@@ -25,8 +25,9 @@ namespace CRExterior {
         drawBox(-0.36f, 0.36f, 7, 14.6f, 1, 1.12f);
         trim();
         drawBox(-1.12f, 1.12f, 12.6f, 13.35f, 0, 1.22f);
-        for (int side : { -1, 1 })
+        for (int side = -1; side <= 1; side += 2) {
             tube(q, 'Y', side * 1.15f, 1, 2.85f, 0.20f, 0.18f);
+        }
         glPopMatrix();
     }
 
@@ -41,7 +42,8 @@ namespace CRExterior {
         tube(q, 'Y', 0, 3, 0, 2.35f, 7.5f);
         joint(q, 0, 3, 0, 2.35f);
         joint(q, 0, 10.5f, 0, 2.35f);
-        for (float y : { 3.2f, 9.5f }) {
+        for (int yIndex = 0; yIndex < 2; ++yIndex) {
+            float y = yIndex == 0 ? 3.2f : 9.5f;
             steel();
             tube(q, 'Y', 0, y, 0, 2.47f, 0.62f);
             drawBox(2, 3.3f, y - 0.2f, y + 0.82f, -0.9f, 0.9f);
@@ -63,10 +65,12 @@ namespace CRExterior {
 
     // رسم أنابيب التبريد الجانبية
     static void drawCoolingPipes(GLUquadric* q) {
-        for (float y : { 0.88f, 2.1f }) {
+        for (int yIndex = 0; yIndex < 2; ++yIndex) {
+            float y = yIndex == 0 ? 0.88f : 2.1f;
             if (y < 1) metal(); else trim();
             tube(q, 'Z', 33.25f, y, -13, 0.41f, 26);
-            for (float z : { -13.0f, 13.0f }) {
+            for (int zIndex = 0; zIndex < 2; ++zIndex) {
+                float z = zIndex == 0 ? -13.0f : 13.0f;
                 joint(q, 33.25f, y, z, 0.41f);
                 tube(q, 'X', 32, y, z, 0.41f, 1.25f);
             }
@@ -76,13 +80,16 @@ namespace CRExterior {
                 drawBox(32, 33.2f, y - 0.24f, y + 0.24f, z - 0.16f, z + 0.16f);
             }
         }
-        for (float z : { -6.0f, 6.0f }) {
+        for (int zIndex = 0; zIndex < 2; ++zIndex) {
+            float z = zIndex == 0 ? -6.0f : 6.0f;
             metal();
             tube(q, 'Y', 33.25f, 2.1f, z, 0.36f, 10.4f);
             joint(q, 33.25f, 12.5f, z, 0.36f);
             tube(q, 'X', 32, 12.5f, z, 0.36f, 1.25f);
             steel();
-            for (float y : { 3.0f, 6.6f, 10.5f }) {
+            const float yValues[] = { 3.0f, 6.6f, 10.5f };
+            for (int yIndex = 0; yIndex < 3; ++yIndex) {
+                float y = yValues[yIndex];
                 tube(q, 'Y', 33.25f, y, z, 0.5f, 0.4f);
                 tube(q, 'X', 32, y + 0.2f, z, 0.19f, 1.25f);
             }
@@ -97,7 +104,8 @@ namespace CRExterior {
     static void drawRearCoolers(GLUquadric* q) {
         steel();
         tube(q, 'X', -12, 4, -25.1f, 0.48f, 24);
-        for (float x : { -16.0f, 16.0f }) {
+        for (int xIndex = 0; xIndex < 2; ++xIndex) {
+            float x = xIndex == 0 ? -16.0f : 16.0f;
             glPushMatrix();
             glTranslatef(x, 0, -24);
             steel();
@@ -105,10 +113,7 @@ namespace CRExterior {
             glColor3f(0.06f, 0.13f, 0.17f);
             drawBox(-3.85f, 3.85f, 1.6f, 10.4f, -2.15f, -2);
             metal();
-            for (int row = 0; row < 10; ++row) {
-                float y = 2.0f + row * 0.85f;
-                drawBox(-3.65f, 3.65f, y, y + 0.30f, -2.48f, -2.15f);
-            }
+            horizontalSlots(-3.65f, 3.65f, 2.0f, 0.85f, 0.30f, -2.48f, -2.15f, 10);
             trim();
             drawBox(-4.3f, 4.3f, 11, 11.4f, -2.1f, 0);
             glPopMatrix();
@@ -127,8 +132,10 @@ namespace CRExterior {
         steel();
         tube(q, 'Y', 0, 1.08f, 0, 0.39f, 0.22f);
         steel();
-        for (float z : { -3.64f, 3.64f })
+        for (int zIndex = 0; zIndex < 2; ++zIndex) {
+            float z = zIndex == 0 ? -3.64f : 3.64f;
             drawBox(-3.3f, 3.3f, 0.62f, 1.65f, z - 0.15f, z + 0.15f);
+        }
         for (int i = -2; i <= 2; ++i)
             tube(q, 'Z', i * 1.3f, 1.56f, -3.7f, 0.075f, 7.4f);
         glPopMatrix();
@@ -146,7 +153,8 @@ namespace CRExterior {
 
         steel();
         drawBox(7, 14, 16, 16.8f, -3.5f, -0.5f);
-        for (float x : { 9.0f, 12.0f }) {
+        for (int xIndex = 0; xIndex < 2; ++xIndex) {
+            float x = xIndex == 0 ? 9.0f : 12.0f;
             float height = x == 9 ? 23.0f : 21.0f;
             metal();
             tube(q, 'Y', x, 16.8f, -2, 0.45f, 1.6f);
@@ -161,13 +169,16 @@ namespace CRExterior {
     }
 
     static void drawPressureLines(GLUquadric* q) {
-        for (float x : { -8.0f, 8.0f }) {
+        for (int xIndex = 0; xIndex < 2; ++xIndex) {
+            float x = xIndex == 0 ? -8.0f : 8.0f;
             trim();
             tube(q, 'Z', x, 13.5f, 24, 0.43f, 12);
             joint(q, x, 13.5f, 36, 0.43f);
             tube(q, 'Y', x, 12, 36, 0.43f, 1.5f);
             steel();
-            for (float z : { 25.0f, 30.0f, 34.0f }) {
+            const float zValues[] = { 25.0f, 30.0f, 34.0f };
+            for (int zIndex = 0; zIndex < 3; ++zIndex) {
+                float z = zValues[zIndex];
                 drawBox(x - 0.32f, x + 0.32f, 12, 13.5f, z - 0.25f, z + 0.25f);
                 tube(q, 'Z', x, 13.5f, z - 0.28f, 0.56f, 0.56f);
             }
@@ -187,14 +198,15 @@ namespace CRExterior {
         drawBox(-3, 3, 16, 17.45f, -16.8f, -12);
         metal();
         drawBox(-3.15f, 3.15f, 17.45f, 17.72f, -16.95f, -11.85f);
-        for (float x : { -1.9f, 1.9f }) {
+        for (int xIndex = 0; xIndex < 2; ++xIndex) {
+            float x = xIndex == 0 ? -1.9f : 1.9f;
             trim();
             drawBox(x - 0.18f, x + 0.18f, 17.72f, 17.84f, -16.9f, -11.9f);
         }
         for (int lane = 0; lane < 2; ++lane) {
             float z = -14.9f + lane * 1.25f;
             if (lane == 0) metal(); else trim();
-            for (float side : { -1.0f, 1.0f }) {
+            for (float side = -1; side <= 1; side += 2) {
                 float x = side * (19.8f - lane * 1.6f);
                 float start = side < 0 ? x : 3.0f;
                 tube(q, 'X', start, 16.4f, z, 0.28f, std::fabs(x) - 3);
@@ -203,8 +215,11 @@ namespace CRExterior {
             }
         }
         steel();
-        for (float x : { -15.0f, -7.0f, 7.0f, 15.0f })
+        const float xValues[] = { -15.0f, -7.0f, 7.0f, 15.0f };
+        for (int xIndex = 0; xIndex < 4; ++xIndex) {
+            float x = xValues[xIndex];
             drawBox(x - 0.22f, x + 0.22f, 16, 16.8f, -15.55f, -13.1f);
+        }
     }
 
     // رسم لوحة اسم المحطة المضيئة (ABYSS-01)
@@ -241,9 +256,11 @@ namespace CRExterior {
     static void drawFacade() {
         drawNameplate();
         steel();
-        for (const Lamp& p : frontLamps)
+        for (int pIndex = 0; pIndex < 4; ++pIndex) {
+            const Lamp& p = frontLamps[pIndex];
             drawBox(p.x - 1.65f, p.x + 1.65f, p.y - 0.48f, p.y + 0.48f, p.z, p.z + 0.48f);
-        for (float sign : { -1.0f, 1.0f }) {
+        }
+        for (float sign = -1; sign <= 1; sign += 2) {
             float x = sign * 11.2f;
             steel();
             drawBox(x - 0.6f, x + 0.6f, 0, 12, 40, 40.55f);
@@ -253,17 +270,15 @@ namespace CRExterior {
             steel();
             drawBox(x - 1.5f, x + 1.5f, 1.65f, 4.65f, 40, 40.24f);
             metal();
-            for (int i = 0; i < 5; ++i) {
-                float y = 2.0f + i * 0.51f;
-                drawBox(x - 1.26f, x + 1.26f, y, y + 0.22f, 40.24f, 40.4f);
-            }
+            horizontalSlots(x - 1.26f, x + 1.26f, 2.0f, 0.51f, 0.22f, 40.24f, 40.4f, 5);
             glPushMatrix();
             glTranslatef(sign * 12, 0, 31.5f);
             glRotatef(sign * 90, 0, 1, 0);
             steel();
             drawBox(-7.5f, 7.5f, 0.2f, 1.3f, 0, 0.54f);
             drawBox(-7.5f, 7.5f, 10.6f, 12, 0, 0.54f);
-            for (float u : { -6.5f, 6.5f }) {
+            for (int uIndex = 0; uIndex < 2; ++uIndex) {
+                float u = uIndex == 0 ? -6.5f : 6.5f;
                 steel();
                 drawBox(u - 0.54f, u + 0.54f, 1.3f, 10.6f, 0, 0.5f);
                 trim();
@@ -291,7 +306,7 @@ namespace CRExterior {
     }
 
     static void drawDish() {
-        for (int face : { 1, -1 }) {
+        for (int face = 1; face >= -1; face -= 2) {
             if (face == 1) glColor3f(0.83f, 0.92f, 0.98f); else steel();
             for (int ring = 0; ring < 6; ++ring) {
                 glBegin(GL_QUAD_STRIP);
@@ -327,7 +342,7 @@ namespace CRExterior {
         gluQuadricTexture(q, GL_TRUE);
         useTexture(serviceTex);
 
-        for (float sign : { -1.0f, 1.0f }) {
+        for (float sign = -1; sign <= 1; sign += 2) {
             drawSupport(q, sign * 24.6f, 24, 0);
             drawSupport(q, sign * 24.6f, -24, 180);
             drawSupport(q, 32, sign * 17.2f, 90);
