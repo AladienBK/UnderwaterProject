@@ -74,6 +74,7 @@ int InitGL(GLvoid) {
     env.init(&texManager, camera);         // تهيئة الأرضية والضباب وتسجيل تصادم الصخور
     controlRoom.init();                    // تهيئة منطقة عمر
     bioDome.init();                        // تهيئة منطقة أحمد
+    bioDome.registerColliders(camera);      // تسجيل تصادم القبة والباب والداخل
     shipwreck.init();                      // تهيئة منطقة جواد
     launchPlatform.init();                 // تهيئة منطقة بشير
 
