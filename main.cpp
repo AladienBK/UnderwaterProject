@@ -11,8 +11,8 @@
 #include "Core/Camera.h"         // التحكم بالكاميرا ونظام التصادم ثلاثي الأبعاد (AABB)
 #include "Environment/Environment.h"    // البيئة العامة (قاع البحر، الصخور، الجرف، الشمس، السماء)
 #include "ControlRoom/ControlRoom.h"    // منطقة عمر: غرفة التحكم المركزية
-#include "BioDome.h"        // منطقة أحمد: معمل الأحياء المائية الزجاجي
-#include "Shipwreck.h"      // منطقة جواد: حطام السفينة الغارقة (في العمق)
+#include "BioDome/BioDome.h"        // منطقة أحمد: معمل الأحياء المائية الزجاجي
+#include "Shipwreck/Shipwreck.h"      // منطقة جواد: حطام السفينة الغارقة (في العمق)
 #include "LaunchPlatform/LaunchPlatform.h" // منطقة بشير: منصة الإطلاق والصاروخ
 
 // ==================== متغيرات نافذة Win32 والإدخال ====================

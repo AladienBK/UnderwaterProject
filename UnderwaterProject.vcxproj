@@ -37,7 +37,7 @@
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
-    <CharacterSet>Unicode</CharacterSet>
+    <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
@@ -97,7 +97,7 @@
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <Manifest>
@@ -139,7 +139,10 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="BioDome.h" />
+    <ClInclude Include="BioDome\BioDome.h" />
+    <ClInclude Include="BioDome\BioDomeCommon.h" />
+    <ClInclude Include="BioDome\BioDomeMarine.h" />
+    <ClInclude Include="BioDome\BioDomeStructure.h" />
     <ClInclude Include="ControlRoom\ControlRoom.h" />
     <ClInclude Include="ControlRoom\ControlRoomCommon.h" />
     <ClInclude Include="ControlRoom\ControlRoomDoors.h" />
@@ -164,10 +167,16 @@
     <ClInclude Include="LaunchPlatform\LaunchPlatformCommon.h" />
     <ClInclude Include="LaunchPlatform\LaunchPlatformRocket.h" />
     <ClInclude Include="LaunchPlatform\LaunchPlatformStructure.h" />
-    <ClInclude Include="Shipwreck.h" />
+    <ClInclude Include="Shipwreck\Shipwreck.h" />
+    <ClInclude Include="Shipwreck\ShipwreckCommon.h" />
+    <ClInclude Include="Shipwreck\ShipwreckHull.h" />
+    <ClInclude Include="Shipwreck\ShipwreckScene.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="BioDome.cpp" />
+    <ClCompile Include="BioDome\BioDome.cpp" />
+    <ClCompile Include="BioDome\BioDomeCommon.cpp" />
+    <ClCompile Include="BioDome\BioDomeMarine.cpp" />
+    <ClCompile Include="BioDome\BioDomeStructure.cpp" />
     <ClCompile Include="ControlRoom\ControlRoom.cpp" />
     <ClCompile Include="ControlRoom\ControlRoomCommon.cpp" />
     <ClCompile Include="ControlRoom\ControlRoomDoors.cpp" />
@@ -191,7 +200,10 @@
     <ClCompile Include="LaunchPlatform\LaunchPlatformRocket.cpp" />
     <ClCompile Include="LaunchPlatform\LaunchPlatformStructure.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="Shipwreck.cpp" />
+    <ClCompile Include="Shipwreck\Shipwreck.cpp" />
+    <ClCompile Include="Shipwreck\ShipwreckCommon.cpp" />
+    <ClCompile Include="Shipwreck\ShipwreckHull.cpp" />
+    <ClCompile Include="Shipwreck\ShipwreckScene.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -37,14 +37,20 @@
     <Filter Include="Source Files\LaunchPlatform">
       <UniqueIdentifier>{d30af9ec-b104-403c-a8fa-117d54a64327}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Shipwreck">
+      <UniqueIdentifier>{509a8ced-edb5-44f8-8338-cddcb4cce264}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Shipwreck">
+      <UniqueIdentifier>{98ddee3c-ba7c-4670-a1d1-c5716dd16db1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\BioDome">
+      <UniqueIdentifier>{2e7b5a4e-d32a-46c2-a6f1-473d4ab3a6b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\BioDome">
+      <UniqueIdentifier>{8feb00c0-433f-4dad-ae19-528896a3f7f4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="BioDome.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Shipwreck.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Environment\AbyssCanyon.h">
       <Filter>Header Files\Environment</Filter>
     </ClInclude>
@@ -117,15 +123,33 @@
     <ClInclude Include="LaunchPlatform\LaunchPlatformStructure.h">
       <Filter>Header Files\LaunchPlatform</Filter>
     </ClInclude>
+    <ClInclude Include="Shipwreck\Shipwreck.h">
+      <Filter>Header Files\Shipwreck</Filter>
+    </ClInclude>
+    <ClInclude Include="Shipwreck\ShipwreckCommon.h">
+      <Filter>Header Files\Shipwreck</Filter>
+    </ClInclude>
+    <ClInclude Include="Shipwreck\ShipwreckHull.h">
+      <Filter>Header Files\Shipwreck</Filter>
+    </ClInclude>
+    <ClInclude Include="Shipwreck\ShipwreckScene.h">
+      <Filter>Header Files\Shipwreck</Filter>
+    </ClInclude>
+    <ClInclude Include="BioDome\BioDome.h">
+      <Filter>Header Files\BioDome</Filter>
+    </ClInclude>
+    <ClInclude Include="BioDome\BioDomeCommon.h">
+      <Filter>Header Files\BioDome</Filter>
+    </ClInclude>
+    <ClInclude Include="BioDome\BioDomeMarine.h">
+      <Filter>Header Files\BioDome</Filter>
+    </ClInclude>
+    <ClInclude Include="BioDome\BioDomeStructure.h">
+      <Filter>Header Files\BioDome</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="BioDome.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Shipwreck.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Environment\AbyssCanyon.cpp">
@@ -193,6 +217,30 @@
     </ClCompile>
     <ClCompile Include="LaunchPlatform\LaunchPlatformStructure.cpp">
       <Filter>Source Files\LaunchPlatform</Filter>
+    </ClCompile>
+    <ClCompile Include="Shipwreck\Shipwreck.cpp">
+      <Filter>Source Files\Shipwreck</Filter>
+    </ClCompile>
+    <ClCompile Include="Shipwreck\ShipwreckCommon.cpp">
+      <Filter>Source Files\Shipwreck</Filter>
+    </ClCompile>
+    <ClCompile Include="Shipwreck\ShipwreckHull.cpp">
+      <Filter>Source Files\Shipwreck</Filter>
+    </ClCompile>
+    <ClCompile Include="Shipwreck\ShipwreckScene.cpp">
+      <Filter>Source Files\Shipwreck</Filter>
+    </ClCompile>
+    <ClCompile Include="BioDome\BioDome.cpp">
+      <Filter>Source Files\BioDome</Filter>
+    </ClCompile>
+    <ClCompile Include="BioDome\BioDomeCommon.cpp">
+      <Filter>Source Files\BioDome</Filter>
+    </ClCompile>
+    <ClCompile Include="BioDome\BioDomeMarine.cpp">
+      <Filter>Source Files\BioDome</Filter>
+    </ClCompile>
+    <ClCompile Include="BioDome\BioDomeStructure.cpp">
+      <Filter>Source Files\BioDome</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

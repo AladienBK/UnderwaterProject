@@ -107,6 +107,13 @@ void Camera::handleViewPresets(bool keys[256]) {
 
 // فحص التصادم مع حدود العالم + الجرف السحيق + جميع الصناديق المفعّلة
 bool Camera::canMoveTo(float newX, float newY, float newZ) {
+
+    // 1. منع الخروج خارج حدود الخريطة (صندوق الرسم)
+    const float WORLD_LIMIT = 240.0f;
+    if(newX < -280.0f || newX > 280.0f || newZ < -280.0f || newZ > 280.0f) {
+        return false;
+    }
+
     float r = 1.5f;         // نصف قطر جسم اللاعب (للمنع من الاقتراب الزائد واختراق الجدران)
     float clearance = 7.0f; // المسافة الإضافية المطلوبة فوق أي كائن لتجاوزة (الكمبيوترات/الطاولات)
 

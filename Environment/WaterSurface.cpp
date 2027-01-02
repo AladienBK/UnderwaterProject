@@ -5,7 +5,7 @@ namespace EnvWaterSurface {
     void draw() {
         glDisable(GL_LIGHTING);
         float s = 1200.0f;
-        float waterSurfaceY = 170.0f;
+        float waterSurfaceY = 340.0f;
 
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
